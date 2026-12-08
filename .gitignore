@@ -4,6 +4,9 @@
 # a run's output folder, at the root (the example's own output is tracked on purpose)
 /out/
 
+# where the self-test builds its tone, its picture and its fixed copy
+example/_probe/
+
 # python's droppings
 __pycache__/
 *.pyc

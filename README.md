@@ -1,16 +1,30 @@
 # The Cochlea
 
-*One recording in — a named transcript, a reading copy, and a summary sheet out.*
+*One recording in. Three jobs out: the words, a repaired file, and a picture of the sound.*
 
 [![selftest](https://github.com/Toxx-dev/cochlea-session-transcriber/actions/workflows/selftest.yml/badge.svg)](https://github.com/Toxx-dev/cochlea-session-transcriber/actions/workflows/selftest.yml) **v0.1.0** · MIT · Windows and Linux
 
-The Cochlea takes one recording of a session — a tabletop game, a call, a long conversation — and gives you four files: a transcript with the speakers named, a readable reading copy, the full unedited transcript, and a summary sheet laid out for writing the recap from.
+The Cochlea takes one recording — a tabletop game, a call, a song — and does one of three things with it, or all three in a row. Everything runs on your machine and nothing is uploaded.
 
-It runs on your machine. Nothing is uploaded. The only account it needs is a free Hugging Face token, for one model download.
+## What it can do
+
+**1 · Transcribe.** WhisperX large-v3 with diarization, a caption guard, a voice-verification pass, and an optional registry that names people it has heard before. Four files out: a transcript with the speakers named, a readable reading copy, the full unedited transcript, and a summary sheet to write the recap from. → `run.ps1` / `./run.sh`
+
+**2 · Fix the audio.** A chain over the whole file — highpass, denoise, gate, compressor, limiter, then loudness to a target you name. Two profiles, `speech` and `natural`, and every number in the chain is a setting. Measure it, listen to ninety seconds, then commit. → `clean-audio.ps1` / `./clean-audio.sh`
+
+**3 · See it.** The whole file as a frequency-over-time picture, with the three numbers that describe a mix — loudness, range, true peak — printed beside it. This is the eye pass: it is how a mix gets graded before anything is touched. → `spectrogram.ps1` / `./spectrogram.sh`
+
+**The three share two things — your recording, and ffmpeg.** The fixer and the eye need **ffmpeg and nothing else**: no Python, no models, no account. They work on a machine that cannot run the transcriber.
+
+**Every setting, and when to move it:** [`docs/SETTINGS.md`](docs/SETTINGS.md). **How to read the picture:** [`docs/READING.md`](docs/READING.md).
 
 ## What you need
 
-- **Python 3.12** and **ffmpeg** on your PATH.
+**For the fixer and the eye:** `ffmpeg` and `ffprobe` on your PATH — [ffmpeg.org/download.html](https://ffmpeg.org/download.html). That is the whole list.
+
+**For the transcriber, in addition:**
+
+- **Python 3.12** on your PATH.
 - **A free Hugging Face token**, with the terms accepted for the two pyannote models — [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) step 3 walks it.
 - **About 5 GB of disk** once torch and the models are in.
 - **A GPU for speed.** It runs without one; it is several times slower and the batch size wants lowering.
@@ -37,11 +51,13 @@ Then prove the plumbing before your first real session. It needs no models and n
 == imports ==
 whisperx 3.8.6 | torch 2.8.0+cpu | pyannote-audio 4.0.7
 == the caption guard ==
-...
+selftest - segments in: 13  kept: 8  dropped: 5  flagged: 3  repeat clusters: 1
+  [the five drops and three flags, one line each]
 selftest: PASS
 == the segmenter ==
 selftest - tokens: 33
-...
+  under the old rule: 1 sentence spanning 33.3s
+  [three segments, each with its span and its share]
 selftest: PASS
 == the example ==
 html written: example/out/reading.html
@@ -50,9 +66,12 @@ lines written: 9
   SPEAKER_01 (Alex): 3 lines
   SPEAKER_02 (Sam): 2 lines
 wrote example/out/full-transcript.md — 9 segments, 3 speakers, 0.5 min
+wrote example/out/summary-sheet.md  (0:00:30, 3 voices)
 
 selftest: PASS - the tool works. The example is in example/out/.
 ```
+
+*`torch` reads `+cpu` or `+cu128` depending on what your machine got; the two bracketed lines are the only elisions in that block — everything else is a real run.*
 
 ## How it works
 
