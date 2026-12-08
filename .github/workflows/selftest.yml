@@ -36,6 +36,11 @@ jobs:
             echo "$f: syntax ok"
           done
 
+      # A runner does not ship ffmpeg - found 2026-12-08, the first time the self-test touched
+      # audio. It is the tool's one hard dependency, so it is installed here by name.
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: install (CPU wheels, no pip cache)
         env:
           PYTHON: python
@@ -57,6 +62,10 @@ jobs:
             bash -n "$f"
             echo "$f: syntax ok"
           done
+
+      # The whole dependency list for the fixer and the eye: ffmpeg. Nothing else is installed.
+      - name: ffmpeg (the one dependency)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: the fixer and the eye, with nothing but ffmpeg
         run: |
