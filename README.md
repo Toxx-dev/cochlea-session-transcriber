@@ -2,7 +2,7 @@
 
 *One recording in — a named transcript, a reading copy, and a summary sheet out.*
 
-**v0.1.0** · MIT · Windows and Linux
+[![selftest](https://github.com/Toxx-dev/cochlea-session-transcriber/actions/workflows/selftest.yml/badge.svg)](https://github.com/Toxx-dev/cochlea-session-transcriber/actions/workflows/selftest.yml) **v0.1.0** · MIT · Windows and Linux
 
 The Cochlea takes one recording of a session — a tabletop game, a call, a long conversation — and gives you four files: a transcript with the speakers named, a readable reading copy, the full unedited transcript, and a summary sheet laid out for writing the recap from.
 
