@@ -2,7 +2,7 @@
 type: transcript
 source: "example.mp4"
 duration: "0:00:30"
-processed: "2026-12-07 23:29"
+processed: "2026-12-08 00:00"
 speakers: "DM · Alex · Sam"
 status: raw
 ---

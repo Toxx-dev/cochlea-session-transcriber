@@ -28,7 +28,7 @@ try {
 
   Write-Host "== the example =="
   New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot "example\out") | Out-Null
-  & $py (Join-Path $PSScriptRoot "pipeline\label_transcript.py") --json (Join-Path $PSScriptRoot "example\transcript.v3.json") --mapping (Join-Path $PSScriptRoot "example\mapping.json") --out (Join-Path $PSScriptRoot "example\out\reading.md") --styled --source "example.mp4" --html
+  & $py (Join-Path $PSScriptRoot "pipeline\label_transcript.py") --json (Join-Path $PSScriptRoot "example\transcript.v3.json") --mapping (Join-Path $PSScriptRoot "example\mapping.json") --out (Join-Path $PSScriptRoot "example\out\reading.md") --styled --source "example.mp4" --html --processed "2026-12-08 00:00"
   if ($LASTEXITCODE -ne 0) { throw "the reading copy failed" }
   & $py (Join-Path $PSScriptRoot "pipeline\full-transcript.py") --json (Join-Path $PSScriptRoot "example\transcript.v3.json") --mapping (Join-Path $PSScriptRoot "example\mapping.json") --out (Join-Path $PSScriptRoot "example\out\full-transcript.md") --source "example.mp4"
   if ($LASTEXITCODE -ne 0) { throw "the full transcript failed" }

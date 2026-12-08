@@ -26,7 +26,7 @@ echo "== the segmenter =="
 
 echo "== the example =="
 mkdir -p example/out
-"$PY" pipeline/label_transcript.py --json example/transcript.v3.json --mapping example/mapping.json --out example/out/reading.md --styled --source "example.mp4" --html
+"$PY" pipeline/label_transcript.py --json example/transcript.v3.json --mapping example/mapping.json --out example/out/reading.md --styled --source "example.mp4" --html --processed "2026-12-08 00:00"
 "$PY" pipeline/full-transcript.py --json example/transcript.v3.json --mapping example/mapping.json --out example/out/full-transcript.md --source "example.mp4"
 "$PY" pipeline/summary.py --run example
 

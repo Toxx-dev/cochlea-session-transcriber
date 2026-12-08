@@ -49,9 +49,11 @@ ap.add_argument("--html", action="store_true", help="also write a styled HTML si
 ap.add_argument("--turn-gap", type=float, default=0.75, help="silence (s) that ends a turn even without punctuation")
 ap.add_argument("--turn-max", type=float, default=12.0, help="longest span (s) before the duration guard splits it")
 ap.add_argument("--turn-min", type=float, default=0.6, help="shortest span (s) a speaker change may split")
+ap.add_argument("--processed", default="", help="pin the 'processed' stamp instead of using now - the self-test pins it, so a run does not dirty the tracked example")
 args = ap.parse_args()
 if args.html:
     args.styled = True
+PROCESSED = args.processed or datetime.now().strftime("%Y-%m-%d %H:%M")
 
 data = json.loads(Path(args.json).read_text(encoding="utf-8-sig"))
 mapping = json.loads(Path(args.mapping).read_text(encoding="utf-8-sig"))
@@ -148,7 +150,7 @@ if args.styled:
     out_lines.append("type: transcript")
     out_lines.append('source: "%s"' % src)
     out_lines.append('duration: "%s"' % fmt_time(dur))
-    out_lines.append('processed: "%s"' % datetime.now().strftime("%Y-%m-%d %H:%M"))
+    out_lines.append('processed: "%s"' % PROCESSED)
     out_lines.append('speakers: "%s"' % speakers)
     out_lines.append("status: raw")
     out_lines.append("---")
@@ -199,7 +201,7 @@ if args.styled:
         h.append("<h1>%s</h1>" % html_mod.escape(title))
         h.append('<p class="meta">%s &middot; %s &middot; processed %s</p>'
                  % (html_mod.escape(src), html_mod.escape(fmt_time(dur)),
-                    datetime.now().strftime("%Y-%m-%d %H:%M")))
+                    PROCESSED))
         h.append('<p class="roster">%s</p>' % html_mod.escape(speakers))
         h.append('<p class="note">Machine reading copy &mdash; diarized + auto-named. '
                  'A working file &mdash; keep it with the session\'s record.</p>')
