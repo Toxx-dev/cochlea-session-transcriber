@@ -26,6 +26,8 @@
 
 - **2026-12-03 · The wrappers are PowerShell; the pipeline is Python.** Why: Windows is the target, and the wrappers are the shortest path there; the pipeline itself is portable, so `setup.sh` / `run.sh` exist for Linux and macOS. **Affects:** two sets of wrappers, one pipeline.
 
+- **2026-12-08 · Two copies exist on purpose, and this is the line that says which is which.** Why: the pipeline here is the author's own transcription script with their material shaken off, so the copy that actually runs their sessions is **not in this repository**, and it is not supposed to match these files line for line — the difference is exactly the private material. Two copies that drift into two implementations is version fog, so the rule is written down: **a fix lands in the live copy first, is de-fleshed into `pipeline/` here, and ships with a number.** **Affects:** anyone reading this repo and finding it a little behind the release notes — this is the release; a change here with no matching change in the live copy is the thing worth asking about.
+
 ---
 
 *If a new decision contradicts one of these, say so at the top of the change — don't choose silently.*
