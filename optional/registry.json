@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "model": "pyannote/wespeaker-voxceleb-resnet34-LM",
+  "updated": null,
+  "sources": [],
+  "speakers": {}
+}

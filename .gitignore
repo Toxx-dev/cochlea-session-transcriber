@@ -1,0 +1,12 @@
+# the venv the installer makes
+.venv/
+
+# a run's output folder, at the root (the example's own output is tracked on purpose)
+/out/
+
+# python's droppings
+__pycache__/
+*.pyc
+
+# run logs
+*.log

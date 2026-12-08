@@ -1,0 +1,15 @@
+{
+  "source": "example.mp4",
+  "run": "example",
+  "model": "example",
+  "language": "en",
+  "speakers": [
+    3,
+    3
+  ],
+  "wav": "",
+  "json": "transcript.v3.json",
+  "mapping": "mapping.json",
+  "registry": "",
+  "created": "2026-12-03 22:00:00"
+}

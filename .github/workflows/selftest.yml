@@ -1,0 +1,41 @@
+name: selftest
+
+# WHAT THIS PROVES, AND WHAT IT DOES NOT.
+# It proves the shell syntax, an install from requirements.txt on a clean runner, and the
+# self-test — the imports, the two internal selftests, and the example render. It does NOT
+# prove the model path: a runner has no GPU, no models are downloaded, and no recording is
+# transcribed. The README says the same, and the badge is scoped to match.
+#
+# The scripts are invoked through `bash` rather than executed, so the job does not depend on
+# a checkout preserving the executable bit.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: shell syntax
+        run: |
+          for f in *.sh; do
+            bash -n "$f"
+            echo "$f: syntax ok"
+          done
+
+      - name: install (CPU wheels, no pip cache)
+        env:
+          PYTHON: python
+        run: bash setup.sh --cpu --no-cache
+
+      - name: selftest
+        run: bash selftest.sh

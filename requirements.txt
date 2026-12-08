@@ -1,0 +1,4 @@
+# The session transcriber — pinned to the versions this tool was built and tested on (2026-12).
+# Install torch + torchaudio FIRST (see setup.ps1 / setup.sh), then this file.
+whisperx==3.8.6
+pyannote-audio==4.0.7

@@ -1,0 +1,448 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.0,
+   "text": "The ferry leaves at dawn, and the river is running high.",
+   "speaker": "SPEAKER_00",
+   "words": [
+    {
+     "word": "The",
+     "start": 0.0,
+     "end": 0.32,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "ferry",
+     "start": 0.36,
+     "end": 0.69,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "leaves",
+     "start": 0.73,
+     "end": 1.05,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "at",
+     "start": 1.09,
+     "end": 1.41,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "dawn,",
+     "start": 1.45,
+     "end": 1.78,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "and",
+     "start": 1.82,
+     "end": 2.14,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "the",
+     "start": 2.18,
+     "end": 2.51,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "river",
+     "start": 2.55,
+     "end": 2.87,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "is",
+     "start": 2.91,
+     "end": 3.23,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "running",
+     "start": 3.27,
+     "end": 3.6,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "high.",
+     "start": 3.64,
+     "end": 3.96,
+     "speaker": "SPEAKER_00"
+    }
+   ]
+  },
+  {
+   "start": 4.8,
+   "end": 7.4,
+   "text": "Then we should be on it before the bell.",
+   "speaker": "SPEAKER_01",
+   "words": [
+    {
+     "word": "Then",
+     "start": 4.8,
+     "end": 5.05,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "we",
+     "start": 5.09,
+     "end": 5.34,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "should",
+     "start": 5.38,
+     "end": 5.63,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "be",
+     "start": 5.67,
+     "end": 5.92,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "on",
+     "start": 5.96,
+     "end": 6.2,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "it",
+     "start": 6.24,
+     "end": 6.49,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "before",
+     "start": 6.53,
+     "end": 6.78,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "the",
+     "start": 6.82,
+     "end": 7.07,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "bell.",
+     "start": 7.11,
+     "end": 7.36,
+     "speaker": "SPEAKER_01"
+    }
+   ]
+  },
+  {
+   "start": 8.0,
+   "end": 11.0,
+   "text": "I'm not getting on a boat with that crate.",
+   "speaker": "SPEAKER_02",
+   "words": [
+    {
+     "word": "I'm",
+     "start": 8.0,
+     "end": 8.29,
+     "speaker": "SPEAKER_02"
+    },
+    {
+     "word": "not",
+     "start": 8.33,
+     "end": 8.63,
+     "speaker": "SPEAKER_02"
+    },
+    {
+     "word": "getting",
+     "start": 8.67,
+     "end": 8.96,
+     "speaker": "SPEAKER_02"
+    },
+    {
+     "word": "on",
+     "start": 9.0,
+     "end": 9.29,
+     "speaker": "SPEAKER_02"
+    },
+    {
+     "word": "a",
+     "start": 9.33,
+     "end": 9.63,
+     "speaker": "SPEAKER_02"
+    },
+    {
+     "word": "boat",
+     "start": 9.67,
+     "end": 9.96,
+     "speaker": "SPEAKER_02"
+    },
+    {
+     "word": "with",
+     "start": 10.0,
+     "end": 10.29,
+     "speaker": "SPEAKER_02"
+    },
+    {
+     "word": "that",
+     "start": 10.33,
+     "end": 10.63,
+     "speaker": "SPEAKER_02"
+    },
+    {
+     "word": "crate.",
+     "start": 10.67,
+     "end": 10.96,
+     "speaker": "SPEAKER_02"
+    }
+   ]
+  },
+  {
+   "start": 11.6,
+   "end": 14.8,
+   "text": "The crate is already aboard. It has been since last night.",
+   "speaker": "SPEAKER_00",
+   "words": [
+    {
+     "word": "The",
+     "start": 11.6,
+     "end": 11.85,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "crate",
+     "start": 11.89,
+     "end": 12.14,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "is",
+     "start": 12.18,
+     "end": 12.43,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "already",
+     "start": 12.47,
+     "end": 12.72,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "aboard.",
+     "start": 12.76,
+     "end": 13.01,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "It",
+     "start": 13.05,
+     "end": 13.31,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "has",
+     "start": 13.35,
+     "end": 13.6,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "been",
+     "start": 13.64,
+     "end": 13.89,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "since",
+     "start": 13.93,
+     "end": 14.18,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "last",
+     "start": 14.22,
+     "end": 14.47,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "night.",
+     "start": 14.51,
+     "end": 14.76,
+     "speaker": "SPEAKER_00"
+    }
+   ]
+  },
+  {
+   "start": 15.4,
+   "end": 17.2,
+   "text": "You're joking.",
+   "speaker": "SPEAKER_01",
+   "words": [
+    {
+     "word": "You're",
+     "start": 15.4,
+     "end": 16.26,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "joking.",
+     "start": 16.3,
+     "end": 17.16,
+     "speaker": "SPEAKER_01"
+    }
+   ]
+  },
+  {
+   "start": 17.8,
+   "end": 20.6,
+   "text": "The ferryman doesn't joke about cargo.",
+   "speaker": "SPEAKER_00",
+   "words": [
+    {
+     "word": "The",
+     "start": 17.8,
+     "end": 18.23,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "ferryman",
+     "start": 18.27,
+     "end": 18.69,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "doesn't",
+     "start": 18.73,
+     "end": 19.16,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "joke",
+     "start": 19.2,
+     "end": 19.63,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "about",
+     "start": 19.67,
+     "end": 20.09,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "cargo.",
+     "start": 20.13,
+     "end": 20.56,
+     "speaker": "SPEAKER_00"
+    }
+   ]
+  },
+  {
+   "start": 21.2,
+   "end": 23.6,
+   "text": "Great. We're haunted.",
+   "speaker": "SPEAKER_02",
+   "words": [
+    {
+     "word": "Great.",
+     "start": 21.2,
+     "end": 21.96,
+     "speaker": "SPEAKER_02"
+    },
+    {
+     "word": "We're",
+     "start": 22.0,
+     "end": 22.76,
+     "speaker": "SPEAKER_02"
+    },
+    {
+     "word": "haunted.",
+     "start": 22.8,
+     "end": 23.56,
+     "speaker": "SPEAKER_02"
+    }
+   ]
+  },
+  {
+   "start": 24.2,
+   "end": 26.8,
+   "text": "We're not haunted. We're early.",
+   "speaker": "SPEAKER_01",
+   "words": [
+    {
+     "word": "We're",
+     "start": 24.2,
+     "end": 24.68,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "not",
+     "start": 24.72,
+     "end": 25.2,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "haunted.",
+     "start": 25.24,
+     "end": 25.72,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "We're",
+     "start": 25.76,
+     "end": 26.24,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "word": "early.",
+     "start": 26.28,
+     "end": 26.76,
+     "speaker": "SPEAKER_01"
+    }
+   ]
+  },
+  {
+   "start": 27.4,
+   "end": 30.4,
+   "text": "You're both. The bell rings once.",
+   "speaker": "SPEAKER_00",
+   "words": [
+    {
+     "word": "You're",
+     "start": 27.4,
+     "end": 27.86,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "both.",
+     "start": 27.9,
+     "end": 28.36,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "The",
+     "start": 28.4,
+     "end": 28.86,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "bell",
+     "start": 28.9,
+     "end": 29.36,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "rings",
+     "start": 29.4,
+     "end": 29.86,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "word": "once.",
+     "start": 29.9,
+     "end": 30.36,
+     "speaker": "SPEAKER_00"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "_comment": "The caption-blocklist registry - the hallucination guard's growing half. It grows one specimen at a time, like the voice registry: when a run surfaces a new phantom shape, add it with `python caption_guard.py --add \"<regex>\" --note \"why\"`. `enabled: false` keeps a shape on the shelf without using it.",
+  "shapes": [
+    {
+      "id": "person-title-subtitle",
+      "pattern": "^\\s*[A-Z][\\w.'-]*(?:\\s+[A-Z][\\w.'-]*){0,3},\\s*(?:M\\.?D|D\\.?O|D\\.?D\\.?S|Ph\\.?D|Esq)\\.?\\b",
+      "note": "A name-with-title in subtitle furniture (`Name, M.D.:`). Case-sensitive on purpose - `do` after a comma is speech, `D.O.` is a title.",
+      "case_sensitive": true,
+      "added": "2026-10-15",
+      "enabled": true
+    },
+    {
+      "id": "subtitles-credit",
+      "pattern": "\\b(?:subtitles?|captions?|transcri(?:pt|bed|ption))\\s+(?:by|provided\\s+by)\\b|\\bamara\\.org\\b",
+      "note": "Caption-crew credits; pure furniture, never speech.",
+      "added": "2026-10-15",
+      "enabled": true
+    },
+    {
+      "id": "thanks-for-watching",
+      "pattern": "\\bthanks?\\s+for\\s+watching\\b|\\blike\\s+and\\s+subscribe\\b|\\bsubscribe\\s+to\\s+(?:my|the|our)\\s+channel\\b",
+      "note": "YouTube outro furniture.",
+      "added": "2026-10-15",
+      "enabled": true
+    },
+    {
+      "id": "bare-url",
+      "pattern": "^(?:www\\.|https?://)\\S+$",
+      "note": "A segment that is ONLY a url. A url inside speech is left alone.",
+      "added": "2026-10-15",
+      "enabled": true
+    },
+    {
+      "id": "music-marker",
+      "pattern": "^[\\s\\u266a\\u266b]*(?:\\[|\\()?\\s*(?:music|applause|laughter|silence)\\s*(?:\\]|\\))?[\\s\\u266a\\u266b]*$",
+      "note": "Disabled on purpose: a music marker can be real (a session plays a theme). Turn on per run if a stretch is bare.",
+      "added": "2026-10-15",
+      "enabled": false
+    }
+  ]
+}
