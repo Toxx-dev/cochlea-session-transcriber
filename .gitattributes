@@ -1,0 +1,15 @@
+# The shell scripts are bash, and bash reads a CRLF as part of the word: `set -euo pipefail\r`
+# is `pipefail\r: invalid option name`, so a Windows checkout or a `git archive` of this tree
+# would produce installers that die on line 9. Found 2026-12-07 by unzipping the release archive
+# on Linux and running it - the one route that had never been walked.
+*.sh    text eol=lf
+*.py    text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+VERSION text eol=lf
+LICENSE text eol=lf
+*.txt   text eol=lf
+
+# PowerShell does not care, and Windows editors prefer it.
+*.ps1   text eol=crlf
+*.yml   text eol=lf
