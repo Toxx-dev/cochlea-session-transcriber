@@ -301,13 +301,15 @@ def main():
         sys.exit(0)
 
     if not args.json or not args.out:
-        sys.exit("need --json and --out (or --list / --add / --selftest)")
+        print("caption_guard: need --json and --out (or --list / --add / --selftest)", file=sys.stderr)
+        sys.exit(2)
 
     src = Path(args.json)
     try:
         data = json.loads(src.read_text(encoding="utf-8-sig"))
     except Exception as e:
-        sys.exit("caption_guard: cannot read %s: %s" % (src, e))
+        print("caption_guard: cannot read %s: %s" % (src, e), file=sys.stderr)
+        sys.exit(2)
 
     reg = load_registry(args.registry)
     out, dropped, flagged, clusters = guard(

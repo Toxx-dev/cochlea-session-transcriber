@@ -64,7 +64,8 @@ def load_words(path):
                 "spk": w.get("speaker") or seg_spk,
             })
     if not words:
-        sys.exit("no words in " + str(path))
+        print("voice_registry: no words in " + str(path), file=sys.stderr)
+        sys.exit(2)
     return words
 
 
@@ -416,11 +417,14 @@ args = ap.parse_args()
 
 if args.build:
     if not args.mapping:
-        sys.exit("--build needs --mapping")
+        print("voice_registry: --build needs --mapping", file=sys.stderr)
+        sys.exit(2)
     run_build(args)
 elif args.match:
     if not args.registry:
-        sys.exit("--match needs --registry")
+        print("voice_registry: --match needs --registry", file=sys.stderr)
+        sys.exit(2)
     run_match(args)
 else:
-    sys.exit("choose --build or --match")
+    print("voice_registry: choose --build or --match", file=sys.stderr)
+    sys.exit(2)

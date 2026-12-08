@@ -2,9 +2,13 @@ name: selftest
 
 # WHAT THIS PROVES, AND WHAT IT DOES NOT.
 # It proves the shell syntax, an install from requirements.txt on a clean runner, and the
-# self-test — the imports, the two internal selftests, and the example render. It does NOT
-# prove the model path: a runner has no GPU, no models are downloaded, and no recording is
-# transcribed. The README says the same, and the badge is scoped to match.
+# self-test — the imports, the two internal selftests, the example render, the audio fixture, and
+# the target knob holding. It does NOT prove the model path: a runner has no GPU, no models are
+# downloaded, and no recording is transcribed. The README says the same, and the badge is scoped
+# to match.
+#
+# The second job proves the claim the README makes about the other two jobs: the fixer and the eye
+# need ffmpeg and nothing else. It installs nothing, sets up no Python, and runs them anyway.
 #
 # The scripts are invoked through `bash` rather than executed, so the job does not depend on
 # a checkout preserving the executable bit.
@@ -39,3 +43,35 @@ jobs:
 
       - name: selftest
         run: bash selftest.sh
+
+  # No setup-python, no requirements, no models, no token. If this job ever needs one of them, the
+  # README's promise that the fixer and the eye stand alone is false.
+  ffmpeg-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: shell syntax
+        run: |
+          for f in *.sh; do
+            bash -n "$f"
+            echo "$f: syntax ok"
+          done
+
+      - name: the fixer and the eye, with nothing but ffmpeg
+        run: |
+          set -euo pipefail
+          mkdir -p example/_probe
+          ffmpeg -hide_banner -loglevel error -y \
+            -f lavfi -i "sine=frequency=220:duration=1.5" \
+            -f lavfi -i "sine=frequency=1320:duration=1.5" \
+            -filter_complex "[0][1]concat=n=2:v=0:a=1,volume=-12dB" -ar 16000 -ac 1 example/_probe/tone.wav
+
+          ./spectrogram.sh example/_probe/tone.wav --out example/_probe/tone.png
+          test -s example/_probe/tone.png || { echo "no picture was written"; exit 1; }
+
+          BEFORE=$(./spectrogram.sh example/_probe/tone.wav --numbers-only | grep -E '^  loudness' | awk '{print $2}')
+          ./clean-audio.sh example/_probe/tone.wav --mode full --target -14 --out example/_probe
+          AFTER=$(./spectrogram.sh example/_probe/tone.m4a --numbers-only | grep -E '^  loudness' | awk '{print $2}')
+          echo "in $BEFORE LUFS -> out $AFTER LUFS (target -14)"
+          awk -v m="$AFTER" 'BEGIN { d = m + 14; if (d < 0) d = -d; if (d > 1.5) { print "the target did not hold: " m; exit 1 } }'

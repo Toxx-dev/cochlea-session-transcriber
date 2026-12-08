@@ -53,7 +53,8 @@ for seg in data.get("segments", []):
             w.get("speaker") or seg_spk,
         ])
 if not words:
-    sys.exit("no words in transcript")
+    print("speaker_verify: no words in transcript", file=sys.stderr)
+    sys.exit(2)
 
 audio = whisperx.load_audio(args.wav)
 sr = 16000
